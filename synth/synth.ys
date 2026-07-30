@@ -1,0 +1,22 @@
+# Copyright 2026 bluewww
+# SPDX-License-Identifier: MIT
+#
+# yosys synth script
+read_verilog -sv fifo.sv
+hierarchy -check -top sync_fifo
+
+# Run generic synthesis, but leave final mapping to the target library.
+synth -top sync_fifo -flatten -noabc
+
+# Map sequential and combinational cells.
+dfflibmap -liberty /path/to/cells_tt.lib
+abc       -liberty /path/to/cells_tt.lib
+
+clean -purge
+check
+
+# Area and cell counts.
+stat -liberty /path/to/cells_tt.lib
+
+# Gate-level netlist for STA.
+write_verilog -noattr -noexpr synth.v

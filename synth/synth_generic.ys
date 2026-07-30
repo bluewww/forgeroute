@@ -1,0 +1,15 @@
+# Copyright 2026 bluewww
+# SPDX-License-Identifier: MIT
+#
+# generic synthesis
+
+read_verilog -sv fifo.sv
+hierarchy -check -top sync_fifo
+
+synth -top sync_fifo -flatten
+
+check
+stat
+
+write_verilog -noattr -noexpr synth_generic.v
+
