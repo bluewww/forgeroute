@@ -3,7 +3,7 @@
 #
 # generic synthesis
 
-read_verilog -sv fifo.sv
+read_slang fifo.sv
 hierarchy -check -top sync_fifo
 
 synth -top sync_fifo -flatten

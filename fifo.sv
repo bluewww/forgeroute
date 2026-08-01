@@ -55,11 +55,9 @@ module sync_fifo #(
       wr_ptr_q <= '0;
       rd_ptr_q <= '0;
       rd_data_q <= '0;
-      for (int i = 0; i < DEPTH; i++)
-        mem_q[i] <= '0;
+      mem_q <= '{default: '0};
     end else begin
-      for (int i = 0; i < DEPTH; i++)
-        mem_q[i] <= mem_d[i];
+      mem_q <= mem_d;
       wr_ptr_q <= wr_ptr_d;
       rd_ptr_q <= rd_ptr_d;
       rd_data_q <= rd_data_d;
